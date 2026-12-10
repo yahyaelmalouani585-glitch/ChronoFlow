@@ -109,10 +109,10 @@ android.permissions = INTERNET,VIBRATE,WAKE_LOCK
 #android.features = android.hardware.usb.host
 
 # (int) Target Android API, should be as high as possible.
-android.api = 33
+android.api = 34
 
 # (int) Minimum API your APK / AAB will support.
-android.minapi = 24
+android.minapi = 21
 
 # (int) Android SDK version to use
 #android.sdk = 20
@@ -495,5 +495,5 @@ warn_on_root = 1
 #
 #   Environment variable overrides have priority over profile overrides.
 
-android.build_tools_version = 33.0.2
+android.build_tools_version = 34.0.0
 android.build_tools = 33.0.2

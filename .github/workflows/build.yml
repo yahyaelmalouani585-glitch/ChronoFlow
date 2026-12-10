@@ -24,6 +24,9 @@ jobs:
           pip install --upgrade pip wheel setuptools cython==0.29.36 buildozer
 
       - name: Build APK with Buildozer
+        env:
+          JAVA_HOME: /usr/lib/jvm/temurin-17-jdk-amd64
+          PATH: /usr/lib/jvm/temurin-17-jdk-amd64/bin:${PATH}
         run: buildozer android debug
 
       - name: Upload APK artifact
