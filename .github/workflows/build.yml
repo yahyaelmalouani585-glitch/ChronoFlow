@@ -21,13 +21,16 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y git zip unzip openjdk-17-jdk python3-pip autoconf libtool pkg-config zlib1g-dev libncurses5-dev libncursesw5-dev cmake libffi-dev libssl-dev
+          git --version
           pip install --upgrade pip wheel setuptools cython==0.29.36 buildozer
 
       - name: Build APK with Buildozer
         env:
           JAVA_HOME: /usr/lib/jvm/temurin-17-jdk-amd64
-          PATH: /usr/lib/jvm/temurin-17-jdk-amd64/bin:${PATH}
-        run: buildozer android debug
+          PATH: /usr/lib/jvm/temurin-17-jdk-amd64/bin:/usr/bin:/bin:${PATH}
+        run: |
+          which git || (sudo apt-get update && sudo apt-get install -y git)
+          buildozer android debug
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
