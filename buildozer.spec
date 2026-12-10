@@ -495,4 +495,4 @@ warn_on_root = 1
 #
 #   Environment variable overrides have priority over profile overrides.
 
-android.build_tools = 34.0.0
+android.build_tools_version = 34.0.0

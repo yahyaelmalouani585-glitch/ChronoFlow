@@ -28,13 +28,14 @@ jobs:
           JAVA_HOME: /usr/lib/jvm/temurin-17-jdk-amd64
           PATH: /usr/lib/jvm/temurin-17-jdk-amd64/bin:/usr/bin:/bin:${PATH}
         run: |
-          yes | buildozer android debug || true
-          SDK_ROOT="/home/runner/.buildozer/android/platform/android-sdk"
-          if [ -x "$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager" ]; then
-            yes | "$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager" --sdk_root="$SDK_ROOT" "platforms;android-34" "build-tools;34.0.0" || true
-          elif [ -x "$SDK_ROOT/tools/bin/sdkmanager" ]; then
-            yes | "$SDK_ROOT/tools/bin/sdkmanager" --sdk_root="$SDK_ROOT" "platforms;android-34" "build-tools;34.0.0" || true
+          SDK_DIR="/home/runner/.buildozer/android/platform/android-sdk"
+          mkdir -p "$SDK_DIR/cmdline-tools"
+          if [ ! -x "$SDK_DIR/cmdline-tools/latest/bin/sdkmanager" ]; then
+            curl -fsSL https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip -o /tmp/cmdlinetools.zip
+            unzip -q /tmp/cmdlinetools.zip -d /tmp/cmdlinetools
+            mv /tmp/cmdlinetools/cmdline-tools "$SDK_DIR/cmdline-tools/latest"
           fi
+          yes | "$SDK_DIR/cmdline-tools/latest/bin/sdkmanager" --sdk_root="$SDK_DIR" "platforms;android-34" "build-tools;34.0.0" "platform-tools"
           buildozer android debug
 
       - name: Upload APK artifact
